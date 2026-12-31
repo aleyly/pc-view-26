@@ -1,0 +1,19 @@
+{
+  "name": "perfecto-reports",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "rm -rf dist && mkdir dist && cp -R index.html challenge dist/",
+    "test": "npm run build && node cloud/test.mjs",
+    "check": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

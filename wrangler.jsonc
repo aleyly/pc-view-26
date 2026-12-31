@@ -1,0 +1,11 @@
+{
+  "name": "perfecto-reports",
+  "main": "cloud/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": {"command": "npm run build"},
+  "assets": {"directory": "./dist", "binding": "ASSETS", "run_worker_first": true},
+  // ليست أسرارًا. طالما هي فارغة يبقى الموقع مقفلًا بالكامل.
+  "vars": {"ACCESS_TEAM_DOMAIN": "", "REPORT_ACCESS_AUD": "", "CHALLENGE_ACCESS_AUD": ""}
+}
