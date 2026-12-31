@@ -33,9 +33,13 @@ export function refuse(status) {
 }
 
 export async function serve(request, env, audience) {
-  if (request.method !== 'GET' && request.method !== 'HEAD') return refuse(405)
   const status = await authorize(request, env.ACCESS_TEAM_DOMAIN, audience)
-  if (status !== 200) return refuse(status)
+  return status === 200 ? servePublic(request, env) : refuse(status)
+}
+
+// بدون Access: للصفحات التي بياناتها مشفّرة بكلمة مرور داخل الصفحة نفسها فقط.
+export async function servePublic(request, env) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return refuse(405)
   const asset = await env.ASSETS.fetch(request)
   const response = new Response(asset.body, asset)
   for (const [name, value] of Object.entries(HEADERS)) response.headers.set(name, value)

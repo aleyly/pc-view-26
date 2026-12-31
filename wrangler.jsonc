@@ -6,6 +6,6 @@
   "preview_urls": false,
   "build": {"command": "npm run build"},
   "assets": {"directory": "./dist", "binding": "ASSETS", "run_worker_first": true},
-  // ليست أسرارًا. طالما هي فارغة يبقى الموقع مقفلًا بالكامل.
-  "vars": {"ACCESS_TEAM_DOMAIN": "", "REPORT_ACCESS_AUD": "", "CHALLENGE_ACCESS_AUD": ""}
+  // ليست أسرارًا. طالما هي فارغة تبقى التقارير مقفلة.
+  "vars": {"ACCESS_TEAM_DOMAIN": "", "REPORT_ACCESS_AUD": ""}
 }

@@ -27,19 +27,20 @@ async function same(response, file) {
 }
 
 await site({}, async get => {
-  for (const path of ['/', '/challenge/']) assert.equal((await get(path, await token('report'))).status, 503)
+  for (const path of ['/', '/index.html']) assert.equal((await get(path, await token('report'))).status, 503)
+  await same(await get('/challenge/'), 'challenge/index.html')
 })
-await site({ACCESS_TEAM_DOMAIN: team, REPORT_ACCESS_AUD: 'report', CHALLENGE_ACCESS_AUD: 'challenge'}, async get => {
-  const report = await token('report'), challenge = await token('challenge')
+await site({ACCESS_TEAM_DOMAIN: team, REPORT_ACCESS_AUD: 'report'}, async get => {
+  const report = await token('report')
   await same(await get('/', report), 'index.html')
-  await same(await get('/challenge/', challenge), 'challenge/index.html')
+  await same(await get('/challenge/'), 'challenge/index.html')
   for (const [path, jwt] of [
-    ['/'], ['/challenge/'], ['/', challenge], ['/challenge/', report], ['/', 'junk'],
+    ['/'], ['/index.html'], ['/', await token('other')], ['/', 'junk'],
     ['/', await token('report', {key: forged.privateKey})],
     ['/', await token('report', {exp: '-1m'})],
     ['/', await token('report', {iss: 'https://other.cloudflareaccess.com'})],
   ]) assert.equal((await get(path, jwt)).status, 403)
   for (const path of ['/%63hallenge/', '//challenge/', '/cloud/worker.js', '/package.json', '/.git/config']) assert.equal((await get(path, report)).status, 404)
-  assert.equal((await get('/', report, {method: 'POST'})).status, 405)
+  for (const path of ['/', '/challenge/']) assert.equal((await get(path, report, {method: 'POST'})).status, 405)
 })
 console.log('PASS')
